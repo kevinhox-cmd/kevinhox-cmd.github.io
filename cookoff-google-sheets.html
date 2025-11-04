@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armanino ATX Chili & Pie Cook-Off 2025</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #c1292e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #c1292e 0%, #8b0000 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 24px; margin-bottom: 5px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .content { padding: 20px; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .landing-page { padding: 40px 20px; text-align: center; }
+        .landing-page h2 { color: #c1292e; margin-bottom: 30px; font-size: 28px; }
+        .action-buttons { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: 0 auto; }
+        .action-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .action-btn.primary {
+            background: linear-gradient(135deg, #c1292e 0%, #8b0000 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(193, 41, 46, 0.3);
+        }
+        .action-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(193, 41, 46, 0.4);
+        }
+        .action-btn.secondary { background: #f7931e; color: white; }
+        .action-btn.secondary:hover { background: #ff6b35; }
+        .admin-link {
+            margin-top: 40px;
+            font-size: 11px;
+            color: #999;
+            cursor: pointer;
+            opacity: 0.3;
+            padding: 10px;
+            user-select: none;
+        }
+        .admin-link:hover { opacity: 0.6; }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #c1292e 0%, #8b0000 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .submit-btn:hover { transform: scale(1.02); }
+        .back-btn {
+            width: 100%;
+            padding: 10px 20px;
+            background: #666;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .back-btn:hover { background: #555; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; color: #333; }
+        select, input[type="text"], input[type="number"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .slider-group { margin-bottom: 30px; }
+        .slider-label { font-weight: bold; color: #c1292e; margin-bottom: 10px; }
+        .slider-scale {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, #ddd 0%, #ff6b35 50%, #c1292e 100%);
+            border-radius: 5px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            background: #c1292e;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 25px;
+            height: 25px;
+            background: #c1292e;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .judge-name-display {
+            background: #fff8f0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #c1292e;
+        }
+        .next-chili-btn {
+            width: 100%;
+            padding: 15px;
+            background: #f7931e;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            display: none;
+        }
+        .summary-card {
+            background: #fff8f0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+        }
+        .summary-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .summary-card-title { font-weight: bold; font-size: 18px; color: #c1292e; }
+        .summary-edit-btn {
+            padding: 6px 12px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .summary-edit-btn:hover { background: #f7931e; }
+        .summary-ratings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .summary-rating-item { font-size: 14px; }
+        .summary-rating-label { color: #666; font-size: 12px; }
+        .summary-rating-value { font-weight: bold; color: #333; }
+        .pie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .pie-card {
+            aspect-ratio: 1;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            position: relative;
+        }
+        .pie-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .pie-card.selected {
+            border-color: #c1292e;
+            background: linear-gradient(135deg, #fff0f0 0%, #ffe6e6 100%);
+            box-shadow: 0 5px 15px rgba(193, 41, 46, 0.3);
+        }
+        .pie-card.disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+        .pie-card-emoji { font-size: 32px; margin-bottom: 5px; }
+        .pie-card-number { font-weight: bold; font-size: 14px; color: #333; }
+        .pie-card-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #c1292e;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        .ranking-category { background: #fff8f0; padding: 15px; border-radius: 10px; margin-bottom: 20px; }
+        .ranking-category h3 { color: #c1292e; margin-bottom: 15px; }
+        .ranking-section-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: #c1292e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ranking-section-header .medal { font-size: 20px; }
+        .thank-you { text-align: center; padding: 40px 20px; }
+        .thank-you h2 { color: #c1292e; margin-bottom: 20px; }
+        .celebration { font-size: 80px; animation: bounce 1s infinite; }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .modal-content h3 { color: #c1292e; margin-bottom: 20px; }
+        .modal-buttons { display: flex; gap: 10px; margin-top: 20px; }
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .modal-btn.primary { background: #c1292e; color: white; }
+        .modal-btn.secondary { background: #ddd; color: #333; }
+        .modal-btn.danger { background: #dc3545; color: white; }
+        .dashboard-tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .dashboard-tab {
+            flex: 1;
+            padding: 12px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .dashboard-tab.active { background: #ff6b35; color: white; }
+        .dashboard-content { display: none; }
+        .dashboard-content.active { display: block; }
+        .results-summary { background: #fff8f0; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .chart-bar { margin-bottom: 15px; }
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .chart-bar-bg {
+            width: 100%;
+            height: 30px;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        .chart-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c1292e 0%, #ff6b35 100%);
+            border-radius: 15px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .pie-chart-bar-fill { background: linear-gradient(90deg, #f7931e 0%, #ff6b35 100%); }
+        .medal { font-size: 24px; margin-right: 10px; }
+        .entry-item {
+            background: #fff8f0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .entry-info { flex: 1; }
+        .entry-name { font-weight: bold; color: #c1292e; margin-bottom: 5px; }
+        .entry-details { font-size: 14px; color: #666; }
+        .entry-timestamp { font-size: 12px; color: #999; margin-top: 5px; }
+        .delete-entry-btn {
+            padding: 8px 16px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .delete-entry-btn:hover { background: #c82333; }
+        .no-entries {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌶️ Armanino ATX Annual Chili & Pie Cook-Off 2025 🥧</h1>
+            <p>Let the tasting begin!</p>
+        </div>
+
+        <div id="landing-page" class="page active">
+            <div class="landing-page">
+                <h2>Welcome to the Cook-Off!</h2>
+                <div class="action-buttons">
+                    <button class="action-btn primary" onclick="goToJudge()">🌶️ Start Judging Chili</button>
+                    <button class="action-btn secondary" onclick="goToVote()">🥧 Vote for Pie</button>
+                </div>
+                <div class="admin-link" onclick="showAdminModal()">admin</div>
+            </div>
+        </div>
+
+        <div id="judge-name-page" class="page">
+            <div class="content">
+                <button class="back-btn" onclick="goToLanding()">← Back to Menu</button>
+                <h2 style="color: #c1292e; margin-bottom: 20px;">Chili Judge Login</h2>
+                <p style="color: #666; margin-bottom: 20px;">Only volunteer judges can rate chili</p>
+                <label for="judge-name">Judge Name:</label>
+                <input type="text" id="judge-name" placeholder="Enter your name">
+                <label for="judge-password">Judge Password:</label>
+                <input type="password" id="judge-password" placeholder="Enter judge password">
+                <button class="submit-btn" onclick="startJudging()">Start Judging</button>
+            </div>
+        </div>
+
+        <div id="judge-rating-page" class="page">
+            <div class="content">
+                <div class="judge-name-display" id="judge-name-display"></div>
+                <label for="chili-number">Chili Number:</label>
+                <select id="chili-number"></select>
+                <div class="slider-group">
+                    <div class="slider-label">Flavor/Taste</div>
+                    <div class="slider-scale"><span>Bland</span><span>Flavor Explosion</span></div>
+                    <input type="range" id="flavor" min="1" max="10" value="5">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">Heat Level</div>
+                    <div class="slider-scale"><span>Water</span><span>Liquid Lava</span></div>
+                    <input type="range" id="heat" min="1" max="10" value="5">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">Aroma/Smell</div>
+                    <div class="slider-scale"><span>Meh</span><span>Heavenly</span></div>
+                    <input type="range" id="aroma" min="1" max="10" value="5">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">Texture/Consistency</div>
+                    <div class="slider-scale"><span>Watery</span><span>Perfectly Thick</span></div>
+                    <input type="range" id="texture" min="1" max="10" value="5">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">Appearance/Presentation</div>
+                    <div class="slider-scale"><span>Cafeteria Slop</span><span>Chef's Kiss</span></div>
+                    <input type="range" id="appearance" min="1" max="10" value="5">
+                </div>
+                <div class="slider-group">
+                    <div class="slider-label">Overall/Would Eat Again (Weighted 1.5x)</div>
+                    <div class="slider-scale"><span>Never Again</span><span>Give Me the Recipe!</span></div>
+                    <input type="range" id="overall" min="1" max="10" value="5">
+                </div>
+                <button class="submit-btn" id="save-rating-btn" onclick="saveChiliRating()">Save This Rating</button>
+                <button class="next-chili-btn" id="next-chili-btn" onclick="nextChili()">Rate Another Chili</button>
+                <div style="display: none;" id="final-buttons">
+                    <button class="submit-btn" onclick="submitAllRatingsWithCurrent()" style="background: #28a745; margin-top: 10px;">💾 Save Current & Submit All</button>
+                    <button class="submit-btn" onclick="showSummary()" style="background: #f7931e; margin-top: 10px;">📋 Review All Ratings First</button>
+                    <p style="text-align: center; color: #666; font-size: 13px; margin-top: 10px;">💡 You can submit anytime - current rating will be saved automatically!</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="summary-page" class="page">
+            <div class="content">
+                <h2 style="color: #c1292e; margin-bottom: 10px; text-align: center;">🌶️ Review Your Ratings</h2>
+                <p style="text-align: center; color: #666; margin-bottom: 20px;">Review all your chili ratings before submitting</p>
+                <div id="summary-cards"></div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="submit-btn" onclick="submitAllRatings()" style="flex: 2;">Submit All Ratings</button>
+                    <button class="submit-btn" onclick="backToRating()" style="background: #666; flex: 1;">Rate More</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="vote-page" class="page">
+            <div class="content">
+                <button class="back-btn" onclick="goToLanding()">← Back to Menu</button>
+                <label for="voter-name">Your Name:</label>
+                <input type="text" id="voter-name" placeholder="Enter your name">
+                <div class="ranking-category">
+                    <h3>🏆 Best Taste Rankings</h3>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Click on pies to rank them 1st, 2nd, and 3rd place</p>
+                    <div class="ranking-section-header">
+                        <span class="medal">🥇</span><span>1st Place (3 points):</span>
+                        <span id="taste-1st-display" style="color: #666; font-weight: normal;">Not selected</span>
+                    </div>
+                    <div class="pie-grid" id="taste-1st-grid"></div>
+                    <div class="ranking-section-header">
+                        <span class="medal">🥈</span><span>2nd Place (2 points):</span>
+                        <span id="taste-2nd-display" style="color: #666; font-weight: normal;">Not selected</span>
+                    </div>
+                    <div class="pie-grid" id="taste-2nd-grid"></div>
+                    <div class="ranking-section-header">
+                        <span class="medal">🥉</span><span>3rd Place (1 point):</span>
+                        <span id="taste-3rd-display" style="color: #666; font-weight: normal;">Not selected</span>
+                    </div>
+                    <div class="pie-grid" id="taste-3rd-grid"></div>
+                </div>
+                <div class="ranking-category">
+                    <h3>✨ Best Presentation Rankings</h3>
+                    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Click on pies to rank them 1st, 2nd, and 3rd place</p>
+                    <div class="ranking-section-header">
+                        <span class="medal">🥇</span><span>1st Place (3 points):</span>
+                        <span id="presentation-1st-display" style="color: #666; font-weight: normal;">Not selected</span>
+                    </div>
+                    <div class="pie-grid" id="presentation-1st-grid"></div>
+                    <div class="ranking-section-header">
+                        <span class="medal">🥈</span><span>2nd Place (2 points):</span>
+                        <span id="presentation-2nd-display" style="color: #666; font-weight: normal;">Not selected</span>
+                    </div>
+                    <div class="pie-grid" id="presentation-2nd-grid"></div>
+                    <div class="ranking-section-header">
+                        <span class="medal">🥉</span><span>3rd Place (1 point):</span>
+                        <span id="presentation-3rd-display" style="color: #666; font-weight: normal;">Not selected</span>
+                    </div>
+                    <div class="pie-grid" id="presentation-3rd-grid"></div>
+                </div>
+                <button class="submit-btn" onclick="submitPieVote()">Submit My Votes</button>
+            </div>
+        </div>
+
+        <div id="thank-you-page" class="page">
+            <div class="thank-you">
+                <div class="celebration">🎉</div>
+                <h2>Thank You for Judging!</h2>
+                <p>Your ratings have been recorded. Enjoy the rest of the cook-off!</p>
+                <button class="submit-btn" onclick="goToLanding()" style="margin-top: 30px;">Back to Menu</button>
+            </div>
+        </div>
+
+        <div id="pie-thank-you-page" class="page">
+            <div class="thank-you">
+                <div class="celebration" style="animation: spin 2s linear infinite;">🥧</div>
+                <h2>Thanks for Voting!</h2>
+                <p style="font-size: 18px; margin: 20px 0;">Your pie preferences have been recorded!</p>
+                <div style="font-size: 60px; margin: 20px 0;">🍰✨🎂</div>
+                <button class="submit-btn" onclick="goToLanding()" style="margin-top: 30px;">Back to Menu</button>
+            </div>
+        </div>
+
+        <div id="organizer-page" class="page">
+            <div class="content">
+                <button class="back-btn" onclick="goToLanding()">← Back to Menu</button>
+                <div class="dashboard-tabs">
+                    <button class="dashboard-tab active" onclick="showTab('results')">Results</button>
+                    <button class="dashboard-tab" onclick="showTab('leaderboard')">Leaderboard</button>
+                    <button class="dashboard-tab" onclick="showTab('manage')">Manage Entries</button>
+                    <button class="dashboard-tab" onclick="showTab('settings')">Settings</button>
+                </div>
+                <div id="results-tab" class="dashboard-content active">
+                    <h3 style="margin-bottom: 20px;">Chili Results</h3>
+                    <div id="chili-results"></div>
+                    <h3 style="margin-top: 30px; margin-bottom: 20px;">Pie Results</h3>
+                    <div id="pie-results"></div>
+                </div>
+                <div id="leaderboard-tab" class="dashboard-content">
+                    <h3 style="margin-bottom: 20px;">🏆 Chili Leaderboard</h3>
+                    <div id="chili-chart"></div>
+                    <h3 style="margin-top: 40px; margin-bottom: 20px;">🥧 Pie Results</h3>
+                    <h4 style="margin-top: 20px; margin-bottom: 15px; color: #c1292e;">Best Taste</h4>
+                    <div id="pie-taste-chart"></div>
+                    <h4 style="margin-top: 30px; margin-bottom: 15px; color: #c1292e;">Best Presentation</h4>
+                    <div id="pie-presentation-chart"></div>
+                </div>
+                <div id="manage-tab" class="dashboard-content">
+                    <h3 style="margin-bottom: 20px;">🗑️ Manage Entries</h3>
+                    <p style="color: #666; margin-bottom: 20px;">Delete individual ratings or votes. This will update all calculations immediately.</p>
+                    
+                    <h4 style="color: #c1292e; margin-top: 30px; margin-bottom: 15px;">Chili Ratings</h4>
+                    <div id="manage-chili-list"></div>
+                    
+                    <h4 style="color: #c1292e; margin-top: 40px; margin-bottom: 15px;">Pie Votes</h4>
+                    <div id="manage-pie-list"></div>
+                </div>
+                <div id="settings-tab" class="dashboard-content">
+                    <h3 style="margin-bottom: 20px;">Competition Settings</h3>
+                    <div class="results-summary">
+                        <label for="num-chilis">Number of Chilis:</label>
+                        <input type="number" id="num-chilis" min="1" max="30" value="10" onchange="updateEntryNumbers()">
+                    </div>
+                    <div class="results-summary">
+                        <label for="num-pies">Number of Pies:</label>
+                        <input type="number" id="num-pies" min="1" max="30" value="10" onchange="updateEntryNumbers()">
+                    </div>
+                    <button class="submit-btn" onclick="showClearModal()" style="background: #dc3545; margin-top: 20px;">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <h3>Admin Login</h3>
+            <input type="password" id="admin-password" placeholder="Enter password">
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeAdminModal()">Cancel</button>
+                <button class="modal-btn primary" onclick="checkAdminPassword()">Login</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="name-required-modal" class="modal">
+        <div class="modal-content">
+            <h3>📝 Name Required</h3>
+            <p style="margin-bottom: 20px; color: #666;">Please enter your name before continuing!</p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" onclick="closeNameModal()" style="width: 100%;">OK, I'll Add My Name</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="pie-confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>🥧 Confirm Your Pie Votes</h3>
+            <p style="margin-bottom: 20px; color: #666;">Once you submit, there's no changing your rankings! Are you sure?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closePieConfirmModal()">No, Let Me Change</button>
+                <button class="modal-btn primary" onclick="confirmPieVote()">Yes, Submit!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="judge-password-modal" class="modal">
+        <div class="modal-content">
+            <h3>🌶️ Judges Only!</h3>
+            <p style="margin-bottom: 20px; color: #666;">Only volunteer judges can vote for chili. Try some pie instead! 🥧</p>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeJudgePasswordModal()">Try Again</button>
+                <button class="modal-btn primary" onclick="closeJudgePasswordModalAndVotePie()">Vote for Pie Instead</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="duplicate-name-modal" class="modal">
+        <div class="modal-content">
+            <h3>⚠️ Name Already Used</h3>
+            <p id="duplicate-name-message" style="margin-bottom: 20px; color: #666;"></p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" onclick="closeDuplicateNameModal()" style="width: 100%;">OK, I'll Try Another Name</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="clear-modal" class="modal">
+        <div class="modal-content">
+            <h3>⚠️ Clear All Data?</h3>
+            <p style="margin-bottom: 20px; color: #666;">Are you sure? This will completely reset all responses and all entered votes will be lost.</p>
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeClearModal()">No, Cancel</button>
+                <button class="modal-btn danger" onclick="confirmClearData()">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // GOOGLE SHEETS CONFIGURATION
+        // ============================================
+        // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/u/0/home/projects/15M3fyLfjXQUXLY9AU0QD6CK9ZQmLnsr1iQQNON-P3Zu44Ab_yk1HdWyB';
+        
+        // Set this to true to use Google Sheets, false to use localStorage for testing
+        const USE_GOOGLE_SHEETS = true;
+        
+        // ============================================
+        // GOOGLE SHEETS API FUNCTIONS
+        // ============================================
+        
+        async function sendToGoogleSheets(action, data) {
+            if (!USE_GOOGLE_SHEETS) {
+                console.log('Google Sheets disabled, using localStorage');
+                return { success: true };
+            }
+            
+            if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                alert('ERROR: Please configure your Google Apps Script URL in the HTML file!');
+                return { success: false, error: 'Not configured' };
+            }
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ action, ...data })
+                });
+                
+                // Note: no-cors mode doesn't allow reading the response
+                // We assume success if no error is thrown
+                return { success: true };
+            } catch (error) {
+                console.error('Error sending to Google Sheets:', error);
+                return { success: false, error: error.toString() };
+            }
+        }
+        
+        async function loadFromGoogleSheets() {
+            if (!USE_GOOGLE_SHEETS) {
+                loadData(); // Use localStorage
+                return;
+            }
+            
+            if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_SCRIPT_URL_HERE') {
+                console.log('Google Sheets not configured, using localStorage');
+                loadData();
+                return;
+            }
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL + '?action=getAllData');
+                const data = await response.json();
+                
+                if (data.success) {
+                    chiliRatings = data.chiliRatings || [];
+                    pieVotes = data.pieVotes || [];
+                    console.log('Loaded from Google Sheets:', chiliRatings.length, 'chili ratings,', pieVotes.length, 'pie votes');
+                }
+            } catch (error) {
+                console.error('Error loading from Google Sheets:', error);
+                loadData(); // Fallback to localStorage
+            }
+        }
+        
+        async function checkDuplicateNameOnline(name, type) {
+            if (!USE_GOOGLE_SHEETS) {
+                return false;
+            }
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL + '?action=checkDuplicateName&name=' + encodeURIComponent(name) + '&type=' + type);
+                const data = await response.json();
+                return data.isDuplicate || false;
+            } catch (error) {
+                console.error('Error checking duplicate name:', error);
+                return false;
+            }
+        }
+        
+        // ============================================
+        // MAIN APPLICATION CODE
+        // ============================================
+        
+        let chiliRatings = [];
+        let pieVotes = [];
+        let pendingChiliRatings = [];
+        let currentJudgeName = '';
+        let isAdmin = false;
+        let pieSelections = {
+            taste: { '1st': null, '2nd': null, '3rd': null },
+            presentation: { '1st': null, '2nd': null, '3rd': null }
+        };
+        let pendingPieVote = null;
+
+        // Load data from localStorage
+        function loadData() {
+            const savedChili = localStorage.getItem('chiliRatings');
+            const savedPie = localStorage.getItem('pieVotes');
+            if (savedChili) chiliRatings = JSON.parse(savedChili);
+            if (savedPie) pieVotes = JSON.parse(savedPie);
+        }
+
+        function saveData() {
+            localStorage.setItem('chiliRatings', JSON.stringify(chiliRatings));
+            localStorage.setItem('pieVotes', JSON.stringify(pieVotes));
+        }
+
+        function goToLanding() {
+            hideAllPages();
+            document.getElementById('landing-page').classList.add('active');
+            resetChiliForm();
+            resetPieForm();
+        }
+
+        function goToJudge() {
+            hideAllPages();
+            document.getElementById('judge-name-page').classList.add('active');
+        }
+
+        function goToVote() {
+            hideAllPages();
+            document.getElementById('vote-page').classList.add('active');
+            initializePieGrids();
+        }
+
+        function hideAllPages() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        }
+
+        async function startJudging() {
+            const name = document.getElementById('judge-name').value.trim();
+            const password = document.getElementById('judge-password').value;
+            
+            if (!name) {
+                showNameModal();
+                return;
+            }
+            
+            // Check password (admin can bypass)
+            if (!isAdmin && password !== 'chilijudge2025') {
+                showJudgePasswordModal();
+                return;
+            }
+            
+            if (!isAdmin) {
+                // Check online first
+                const isDuplicateOnline = await checkDuplicateNameOnline(name, 'chili');
+                const hasAlreadyJudged = chiliRatings.some(rating => 
+                    rating.judge.toLowerCase() === name.toLowerCase()
+                );
+                
+                if (isDuplicateOnline || hasAlreadyJudged) {
+                    showDuplicateNameModal('chili');
+                    return;
+                }
+            }
+            currentJudgeName = name;
+            document.getElementById('judge-name-display').textContent = `Judge: ${name}`;
+            populateChiliDropdown();
+            hideAllPages();
+            document.getElementById('judge-rating-page').classList.add('active');
+            // Show the final buttons from the start
+            document.getElementById('final-buttons').style.display = 'block';
+        }
+
+        function populateChiliDropdown() {
+            const dropdown = document.getElementById('chili-number');
+            dropdown.innerHTML = '';
+            const numChilis = parseInt(document.getElementById('num-chilis').value);
+            const ratedChilis = pendingChiliRatings.map(r => r.chili);
+            
+            for (let i = 1; i <= numChilis; i++) {
+                if (!ratedChilis.includes(i)) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = `Chili #${i}`;
+                    dropdown.appendChild(option);
+                }
+            }
+            
+            // If all chilis have been rated, show a message
+            if (dropdown.options.length === 0) {
+                const option = document.createElement('option');
+                option.value = '';
+                option.textContent = 'All chilis rated!';
+                dropdown.appendChild(option);
+                document.getElementById('save-rating-btn').disabled = true;
+            } else {
+                document.getElementById('save-rating-btn').disabled = false;
+            }
+        }
+
+        function saveChiliRating() {
+            const chiliNumber = parseInt(document.getElementById('chili-number').value);
+            const rating = {
+                chili: chiliNumber,
+                judge: currentJudgeName,
+                flavor: parseInt(document.getElementById('flavor').value),
+                heat: parseInt(document.getElementById('heat').value),
+                aroma: parseInt(document.getElementById('aroma').value),
+                texture: parseInt(document.getElementById('texture').value),
+                appearance: parseInt(document.getElementById('appearance').value),
+                overall: parseInt(document.getElementById('overall').value),
+                timestamp: new Date().toISOString()
+            };
+
+            const existingIndex = pendingChiliRatings.findIndex(r => r.chili === chiliNumber);
+            if (existingIndex >= 0) {
+                pendingChiliRatings[existingIndex] = rating;
+            } else {
+                pendingChiliRatings.push(rating);
+            }
+
+            document.getElementById('save-rating-btn').style.display = 'none';
+            document.getElementById('next-chili-btn').style.display = 'block';
+            document.getElementById('final-buttons').style.display = 'block';
+        }
+
+        function nextChili() {
+            resetChiliSliders();
+            populateChiliDropdown(); // Refresh dropdown to exclude rated chilis
+            document.getElementById('save-rating-btn').style.display = 'block';
+            document.getElementById('next-chili-btn').style.display = 'none';
+            document.getElementById('final-buttons').style.display = 'block';
+        }
+
+        function resetChiliSliders() {
+            document.getElementById('flavor').value = 5;
+            document.getElementById('heat').value = 5;
+            document.getElementById('aroma').value = 5;
+            document.getElementById('texture').value = 5;
+            document.getElementById('appearance').value = 5;
+            document.getElementById('overall').value = 5;
+        }
+
+        function resetChiliForm() {
+            resetChiliSliders();
+            pendingChiliRatings = [];
+            document.getElementById('save-rating-btn').style.display = 'block';
+            document.getElementById('next-chili-btn').style.display = 'none';
+            document.getElementById('final-buttons').style.display = 'none';
+        }
+
+        function showSummary() {
+            // Save current rating first if it has changes
+            const currentChili = parseInt(document.getElementById('chili-number').value);
+            const flavor = parseInt(document.getElementById('flavor').value);
+            const heat = parseInt(document.getElementById('heat').value);
+            const aroma = parseInt(document.getElementById('aroma').value);
+            const texture = parseInt(document.getElementById('texture').value);
+            const appearance = parseInt(document.getElementById('appearance').value);
+            const overall = parseInt(document.getElementById('overall').value);
+            
+            const alreadySaved = pendingChiliRatings.some(r => r.chili === currentChili);
+            const hasChanges = flavor !== 5 || heat !== 5 || aroma !== 5 || 
+                              texture !== 5 || appearance !== 5 || overall !== 5;
+            
+            if (!alreadySaved && hasChanges && currentChili) {
+                const rating = {
+                    chili: currentChili,
+                    judge: currentJudgeName,
+                    flavor: flavor,
+                    heat: heat,
+                    aroma: aroma,
+                    texture: texture,
+                    appearance: appearance,
+                    overall: overall,
+                    timestamp: new Date().toISOString()
+                };
+                pendingChiliRatings.push(rating);
+            }
+            
+            if (pendingChiliRatings.length === 0) {
+                alert('Please rate at least one chili first!');
+                return;
+            }
+            hideAllPages();
+            document.getElementById('summary-page').classList.add('active');
+            renderSummaryCards();
+        }
+
+        function renderSummaryCards() {
+            const container = document.getElementById('summary-cards');
+            container.innerHTML = '';
+            pendingChiliRatings.sort((a, b) => a.chili - b.chili).forEach((rating, index) => {
+                const card = document.createElement('div');
+                card.className = 'summary-card';
+                card.innerHTML = `
+                    <div class="summary-card-header">
+                        <div class="summary-card-title">🌶️ Chili #${rating.chili}</div>
+                        <button class="summary-edit-btn" onclick="editRating(${index})">Edit</button>
+                    </div>
+                    <div class="summary-ratings">
+                        <div class="summary-rating-item">
+                            <div class="summary-rating-label">Flavor</div>
+                            <div class="summary-rating-value">${rating.flavor}/10</div>
+                        </div>
+                        <div class="summary-rating-item">
+                            <div class="summary-rating-label">Heat</div>
+                            <div class="summary-rating-value">${rating.heat}/10</div>
+                        </div>
+                        <div class="summary-rating-item">
+                            <div class="summary-rating-label">Aroma</div>
+                            <div class="summary-rating-value">${rating.aroma}/10</div>
+                        </div>
+                        <div class="summary-rating-item">
+                            <div class="summary-rating-label">Texture</div>
+                            <div class="summary-rating-value">${rating.texture}/10</div>
+                        </div>
+                        <div class="summary-rating-item">
+                            <div class="summary-rating-label">Appearance</div>
+                            <div class="summary-rating-value">${rating.appearance}/10</div>
+                        </div>
+                        <div class="summary-rating-item">
+                            <div class="summary-rating-label">Overall (1.5x)</div>
+                            <div class="summary-rating-value">${rating.overall}/10</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function editRating(index) {
+            const rating = pendingChiliRatings[index];
+            document.getElementById('chili-number').value = rating.chili;
+            document.getElementById('flavor').value = rating.flavor;
+            document.getElementById('heat').value = rating.heat;
+            document.getElementById('aroma').value = rating.aroma;
+            document.getElementById('texture').value = rating.texture;
+            document.getElementById('appearance').value = rating.appearance;
+            document.getElementById('overall').value = rating.overall;
+            hideAllPages();
+            document.getElementById('judge-rating-page').classList.add('active');
+            document.getElementById('save-rating-btn').style.display = 'block';
+            document.getElementById('next-chili-btn').style.display = 'none';
+            document.getElementById('review-btn').style.display = 'block';
+        }
+
+        function backToRating() {
+            hideAllPages();
+            document.getElementById('judge-rating-page').classList.add('active');
+        }
+
+        function submitAllRatingsWithCurrent() {
+            // First, save the current rating if any fields have been changed from default
+            const currentChili = parseInt(document.getElementById('chili-number').value);
+            const flavor = parseInt(document.getElementById('flavor').value);
+            const heat = parseInt(document.getElementById('heat').value);
+            const aroma = parseInt(document.getElementById('aroma').value);
+            const texture = parseInt(document.getElementById('texture').value);
+            const appearance = parseInt(document.getElementById('appearance').value);
+            const overall = parseInt(document.getElementById('overall').value);
+            
+            // Check if current rating is not already saved
+            const alreadySaved = pendingChiliRatings.some(r => r.chili === currentChili);
+            
+            // If not saved and user has changed any slider from default (5), save it
+            const hasChanges = flavor !== 5 || heat !== 5 || aroma !== 5 || 
+                              texture !== 5 || appearance !== 5 || overall !== 5;
+            
+            if (!alreadySaved && hasChanges && currentChili) {
+                const rating = {
+                    chili: currentChili,
+                    judge: currentJudgeName,
+                    flavor: flavor,
+                    heat: heat,
+                    aroma: aroma,
+                    texture: texture,
+                    appearance: appearance,
+                    overall: overall,
+                    timestamp: new Date().toISOString()
+                };
+                pendingChiliRatings.push(rating);
+            }
+            
+            // Now submit everything
+            submitAllRatings();
+        }
+
+        async function submitAllRatings() {
+            if (pendingChiliRatings.length === 0) {
+                alert('Please rate at least one chili first!');
+                return;
+            }
+            
+            // Send to Google Sheets
+            const result = await sendToGoogleSheets('submitChiliRating', {
+                ratings: pendingChiliRatings
+            });
+            
+            if (result.success) {
+                // Also save to localStorage as backup
+                chiliRatings.push(...pendingChiliRatings);
+                saveData();
+                pendingChiliRatings = [];
+                hideAllPages();
+                document.getElementById('thank-you-page').classList.add('active');
+            } else {
+                alert('Error submitting ratings. Please try again or contact the organizer.');
+            }
+        }
+
+        function initializePieGrids() {
+            const numPies = parseInt(document.getElementById('num-pies').value);
+            const categories = ['taste', 'presentation'];
+            const places = ['1st', '2nd', '3rd'];
+            
+            categories.forEach(category => {
+                places.forEach(place => {
+                    const gridId = `${category}-${place}-grid`;
+                    const grid = document.getElementById(gridId);
+                    grid.innerHTML = '';
+                    
+                    for (let i = 1; i <= numPies; i++) {
+                        const card = document.createElement('div');
+                        card.className = 'pie-card';
+                        card.onclick = () => selectPie(category, place, i);
+                        card.innerHTML = `
+                            <div class="pie-card-emoji">🥧</div>
+                            <div class="pie-card-number">#${i}</div>
+                        `;
+                        grid.appendChild(card);
+                    }
+                });
+            });
+        }
+
+        function selectPie(category, place, pieNumber) {
+            const oldSelection = pieSelections[category][place];
+            if (oldSelection === pieNumber) {
+                pieSelections[category][place] = null;
+            } else {
+                for (let p in pieSelections[category]) {
+                    if (pieSelections[category][p] === pieNumber) {
+                        pieSelections[category][p] = null;
+                    }
+                }
+                pieSelections[category][place] = pieNumber;
+            }
+            updatePieGrids();
+        }
+
+        function updatePieGrids() {
+            const categories = ['taste', 'presentation'];
+            const places = ['1st', '2nd', '3rd'];
+            const medals = { '1st': '🥇', '2nd': '🥈', '3rd': '🥉' };
+            
+            categories.forEach(category => {
+                places.forEach(place => {
+                    const gridId = `${category}-${place}-grid`;
+                    const grid = document.getElementById(gridId);
+                    const cards = grid.querySelectorAll('.pie-card');
+                    const displayId = `${category}-${place}-display`;
+                    const display = document.getElementById(displayId);
+                    
+                    cards.forEach((card, index) => {
+                        const pieNumber = index + 1;
+                        card.classList.remove('selected', 'disabled');
+                        const badge = card.querySelector('.pie-card-badge');
+                        if (badge) badge.remove();
+                        
+                        const selectedPie = pieSelections[category][place];
+                        if (selectedPie === pieNumber) {
+                            card.classList.add('selected');
+                            const badgeEl = document.createElement('div');
+                            badgeEl.className = 'pie-card-badge';
+                            badgeEl.textContent = medals[place];
+                            card.appendChild(badgeEl);
+                        }
+                        
+                        for (let p in pieSelections[category]) {
+                            if (p !== place && pieSelections[category][p] === pieNumber) {
+                                card.classList.add('disabled');
+                            }
+                        }
+                    });
+                    
+                    if (pieSelections[category][place]) {
+                        display.textContent = `Pie #${pieSelections[category][place]}`;
+                        display.style.color = '#c1292e';
+                        display.style.fontWeight = 'bold';
+                    } else {
+                        display.textContent = 'Not selected';
+                        display.style.color = '#666';
+                        display.style.fontWeight = 'normal';
+                    }
+                });
+            });
+        }
+
+        async function submitPieVote() {
+            const name = document.getElementById('voter-name').value.trim();
+            if (!name) {
+                showNameModal();
+                return;
+            }
+            
+            if (!isAdmin) {
+                // Check online first
+                const isDuplicateOnline = await checkDuplicateNameOnline(name, 'pie');
+                const hasAlreadyVoted = pieVotes.some(vote => 
+                    vote.voter.toLowerCase() === name.toLowerCase()
+                );
+                
+                if (isDuplicateOnline || hasAlreadyVoted) {
+                    showDuplicateNameModal('pie');
+                    return;
+                }
+            }
+
+            const allSelected = 
+                pieSelections.taste['1st'] && pieSelections.taste['2nd'] && pieSelections.taste['3rd'] &&
+                pieSelections.presentation['1st'] && pieSelections.presentation['2nd'] && pieSelections.presentation['3rd'];
+            
+            if (!allSelected) {
+                alert('Please select 1st, 2nd, and 3rd place for both Taste and Presentation!');
+                return;
+            }
+
+            pendingPieVote = {
+                voter: name,
+                taste: { ...pieSelections.taste },
+                presentation: { ...pieSelections.presentation },
+                timestamp: new Date().toISOString()
+            };
+
+            showPieConfirmModal();
+        }
+
+        async function confirmPieVote() {
+            // Send to Google Sheets
+            const result = await sendToGoogleSheets('submitPieVote', {
+                vote: pendingPieVote
+            });
+            
+            if (result.success) {
+                // Also save to localStorage as backup
+                pieVotes.push(pendingPieVote);
+                saveData();
+                closePieConfirmModal();
+                hideAllPages();
+                document.getElementById('pie-thank-you-page').classList.add('active');
+            } else {
+                alert('Error submitting vote. Please try again or contact the organizer.');
+                closePieConfirmModal();
+            }
+        }
+
+        function resetPieForm() {
+            document.getElementById('voter-name').value = '';
+            pieSelections = {
+                taste: { '1st': null, '2nd': null, '3rd': null },
+                presentation: { '1st': null, '2nd': null, '3rd': null }
+            };
+            pendingPieVote = null;
+            initializePieGrids();
+        }
+
+        function showAdminModal() {
+            document.getElementById('admin-modal').classList.add('active');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.remove('active');
+            document.getElementById('admin-password').value = '';
+        }
+
+        async function checkAdminPassword() {
+            const password = document.getElementById('admin-password').value;
+            if (password === 'cookoff2025') {
+                isAdmin = true;
+                closeAdminModal();
+                
+                // Load latest data from Google Sheets
+                await loadFromGoogleSheets();
+                
+                hideAllPages();
+                document.getElementById('organizer-page').classList.add('active');
+                loadDashboard();
+            } else {
+                alert('Incorrect password');
+            }
+        }
+
+        function showNameModal() {
+            document.getElementById('name-required-modal').classList.add('active');
+        }
+
+        function closeNameModal() {
+            document.getElementById('name-required-modal').classList.remove('active');
+        }
+
+        function showPieConfirmModal() {
+            document.getElementById('pie-confirm-modal').classList.add('active');
+        }
+
+        function closePieConfirmModal() {
+            document.getElementById('pie-confirm-modal').classList.remove('active');
+        }
+
+        function showJudgePasswordModal() {
+            document.getElementById('judge-password-modal').classList.add('active');
+        }
+
+        function closeJudgePasswordModal() {
+            document.getElementById('judge-password-modal').classList.remove('active');
+            document.getElementById('judge-password').value = '';
+        }
+
+        function closeJudgePasswordModalAndVotePie() {
+            closeJudgePasswordModal();
+            goToVote();
+        }
+
+        function showDuplicateNameModal(type) {
+            const message = document.getElementById('duplicate-name-message');
+            if (type === 'chili') {
+                message.textContent = 'This name has already been used to submit chili ratings. Please use a different name or add a number/initial to make it unique (e.g., "John 2" or "John S").';
+            } else {
+                message.textContent = 'This name has already been used to submit pie votes. Please use a different name or add a number/initial to make it unique (e.g., "Sarah 2" or "Sarah M").';
+            }
+            document.getElementById('duplicate-name-modal').classList.add('active');
+        }
+
+        function closeDuplicateNameModal() {
+            document.getElementById('duplicate-name-modal').classList.remove('active');
+        }
+
+        function showClearModal() {
+            document.getElementById('clear-modal').classList.add('active');
+        }
+
+        function closeClearModal() {
+            document.getElementById('clear-modal').classList.remove('active');
+        }
+
+        async function confirmClearData() {
+            // Clear on Google Sheets
+            await sendToGoogleSheets('clearAllData', {});
+            
+            // Clear locally
+            chiliRatings = [];
+            pieVotes = [];
+            saveData();
+            closeClearModal();
+            loadDashboard();
+            alert('All data has been cleared!');
+        }
+
+        function showTab(tabName) {
+            document.querySelectorAll('.dashboard-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.dashboard-content').forEach(content => content.classList.remove('active'));
+            
+            // Find and activate the correct tab button
+            const tabs = document.querySelectorAll('.dashboard-tab');
+            tabs.forEach(tab => {
+                if (tab.textContent.toLowerCase().includes(tabName)) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            
+            if (tabName === 'leaderboard') {
+                renderCharts();
+            } else if (tabName === 'manage') {
+                renderManageEntries();
+            }
+        }
+
+        function loadDashboard() {
+            renderResults();
+            renderCharts();
+            renderManageEntries();
+        }
+
+        function renderManageEntries() {
+            renderManageChiliEntries();
+            renderManagePieEntries();
+        }
+
+        function renderManageChiliEntries() {
+            const container = document.getElementById('manage-chili-list');
+            container.innerHTML = '';
+
+            if (chiliRatings.length === 0) {
+                container.innerHTML = '<div class="no-entries">No chili ratings yet</div>';
+                return;
+            }
+
+            // Sort by timestamp (most recent first)
+            const sortedRatings = [...chiliRatings].sort((a, b) => 
+                new Date(b.timestamp) - new Date(a.timestamp)
+            );
+
+            sortedRatings.forEach((rating, originalIndex) => {
+                // Find the original index in the unsorted array
+                const actualIndex = chiliRatings.findIndex(r => 
+                    r.judge === rating.judge && 
+                    r.chili === rating.chili && 
+                    r.timestamp === rating.timestamp
+                );
+
+                const totalScore = rating.flavor + rating.heat + rating.aroma + 
+                                 rating.texture + rating.appearance + (rating.overall * 1.5);
+                
+                const date = new Date(rating.timestamp);
+                const timeStr = date.toLocaleString();
+
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'entry-item';
+                entryDiv.innerHTML = `
+                    <div class="entry-info">
+                        <div class="entry-name">🌶️ ${rating.judge}</div>
+                        <div class="entry-details">
+                            Chili #${rating.chili} • 
+                            Score: ${totalScore.toFixed(2)}/65 • 
+                            Flavor: ${rating.flavor}, Heat: ${rating.heat}, Aroma: ${rating.aroma}, 
+                            Texture: ${rating.texture}, Appearance: ${rating.appearance}, Overall: ${rating.overall}
+                        </div>
+                        <div class="entry-timestamp">Submitted: ${timeStr}</div>
+                    </div>
+                    <button class="delete-entry-btn" onclick="deleteChiliRating(${actualIndex})">🗑️ Delete</button>
+                `;
+                container.appendChild(entryDiv);
+            });
+        }
+
+        function renderManagePieEntries() {
+            const container = document.getElementById('manage-pie-list');
+            container.innerHTML = '';
+
+            if (pieVotes.length === 0) {
+                container.innerHTML = '<div class="no-entries">No pie votes yet</div>';
+                return;
+            }
+
+            // Sort by timestamp (most recent first)
+            const sortedVotes = [...pieVotes].sort((a, b) => 
+                new Date(b.timestamp) - new Date(a.timestamp)
+            );
+
+            sortedVotes.forEach((vote, originalIndex) => {
+                // Find the original index in the unsorted array
+                const actualIndex = pieVotes.findIndex(v => 
+                    v.voter === vote.voter && 
+                    v.timestamp === vote.timestamp
+                );
+
+                const date = new Date(vote.timestamp);
+                const timeStr = date.toLocaleString();
+
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'entry-item';
+                entryDiv.innerHTML = `
+                    <div class="entry-info">
+                        <div class="entry-name">🥧 ${vote.voter}</div>
+                        <div class="entry-details">
+                            <strong>Taste:</strong> 🥇#${vote.taste['1st']} 🥈#${vote.taste['2nd']} 🥉#${vote.taste['3rd']} • 
+                            <strong>Presentation:</strong> 🥇#${vote.presentation['1st']} 🥈#${vote.presentation['2nd']} 🥉#${vote.presentation['3rd']}
+                        </div>
+                        <div class="entry-timestamp">Submitted: ${timeStr}</div>
+                    </div>
+                    <button class="delete-entry-btn" onclick="deletePieVote(${actualIndex})">🗑️ Delete</button>
+                `;
+                container.appendChild(entryDiv);
+            });
+        }
+
+        async function deleteChiliRating(index) {
+            if (confirm(`Delete this chili rating from ${chiliRatings[index].judge}? This cannot be undone.`)) {
+                const rating = chiliRatings[index];
+                
+                // Delete from Google Sheets
+                await sendToGoogleSheets('deleteChiliRating', {
+                    timestamp: rating.timestamp,
+                    judge: rating.judge,
+                    chili: rating.chili
+                });
+                
+                // Delete locally
+                chiliRatings.splice(index, 1);
+                saveData();
+                
+                // Refresh from Google Sheets to stay in sync
+                await loadFromGoogleSheets();
+                
+                renderManageChiliEntries();
+                renderResults();
+                renderCharts();
+            }
+        }
+
+        async function deletePieVote(index) {
+            if (confirm(`Delete this pie vote from ${pieVotes[index].voter}? This cannot be undone.`)) {
+                const vote = pieVotes[index];
+                
+                // Delete from Google Sheets
+                await sendToGoogleSheets('deletePieVote', {
+                    timestamp: vote.timestamp,
+                    voter: vote.voter
+                });
+                
+                // Delete locally
+                pieVotes.splice(index, 1);
+                saveData();
+                
+                // Refresh from Google Sheets to stay in sync
+                await loadFromGoogleSheets();
+                
+                renderManagePieEntries();
+                renderResults();
+                renderCharts();
+            }
+        }
+
+        function renderResults() {
+            const chiliResults = document.getElementById('chili-results');
+            chiliResults.innerHTML = `
+                <div class="results-summary">
+                    <strong>Total Judges:</strong> ${new Set(chiliRatings.map(r => r.judge)).size}<br>
+                    <strong>Total Ratings:</strong> ${chiliRatings.length}
+                </div>
+            `;
+
+            const pieResults = document.getElementById('pie-results');
+            pieResults.innerHTML = `
+                <div class="results-summary">
+                    <strong>Total Voters:</strong> ${pieVotes.length}
+                </div>
+            `;
+        }
+
+        function renderCharts() {
+            renderChiliChart();
+            renderPieCharts();
+        }
+
+        function renderChiliChart() {
+            const numChilis = parseInt(document.getElementById('num-chilis').value);
+            const scores = {};
+            
+            for (let i = 1; i <= numChilis; i++) {
+                scores[i] = [];
+            }
+
+            chiliRatings.forEach(rating => {
+                const totalScore = rating.flavor + rating.heat + rating.aroma + 
+                                 rating.texture + rating.appearance + (rating.overall * 1.5);
+                scores[rating.chili].push(totalScore);
+            });
+
+            const averages = [];
+            for (let i = 1; i <= numChilis; i++) {
+                if (scores[i].length > 0) {
+                    const avg = scores[i].reduce((a, b) => a + b, 0) / scores[i].length;
+                    averages.push({ chili: i, score: avg, count: scores[i].length });
+                }
+            }
+
+            averages.sort((a, b) => b.score - a.score);
+
+            const maxScore = Math.max(...averages.map(a => a.score), 1);
+            const chartDiv = document.getElementById('chili-chart');
+            chartDiv.innerHTML = '';
+
+            averages.forEach((item, index) => {
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
+                const barDiv = document.createElement('div');
+                barDiv.className = 'chart-bar';
+                barDiv.innerHTML = `
+                    <div class="chart-label">
+                        <span>${medal} Chili #${item.chili}</span>
+                        <span>${item.score.toFixed(2)} pts (${item.count} judges)</span>
+                    </div>
+                    <div class="chart-bar-bg">
+                        <div class="chart-bar-fill" style="width: ${(item.score / maxScore) * 100}%">
+                            ${item.score.toFixed(1)}
+                        </div>
+                    </div>
+                `;
+                chartDiv.appendChild(barDiv);
+            });
+        }
+
+        function renderPieCharts() {
+            renderPieChart('taste', 'pie-taste-chart');
+            renderPieChart('presentation', 'pie-presentation-chart');
+        }
+
+        function renderPieChart(category, chartId) {
+            const numPies = parseInt(document.getElementById('num-pies').value);
+            const scores = {};
+            
+            for (let i = 1; i <= numPies; i++) {
+                scores[i] = 0;
+            }
+
+            pieVotes.forEach(vote => {
+                if (vote[category]['1st']) scores[vote[category]['1st']] += 3;
+                if (vote[category]['2nd']) scores[vote[category]['2nd']] += 2;
+                if (vote[category]['3rd']) scores[vote[category]['3rd']] += 1;
+            });
+
+            const pieArray = [];
+            for (let i = 1; i <= numPies; i++) {
+                pieArray.push({ pie: i, score: scores[i] });
+            }
+
+            pieArray.sort((a, b) => b.score - a.score);
+
+            const maxScore = Math.max(...pieArray.map(p => p.score), 1);
+            const chartDiv = document.getElementById(chartId);
+            chartDiv.innerHTML = '';
+
+            pieArray.forEach((item, index) => {
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
+                const barDiv = document.createElement('div');
+                barDiv.className = 'chart-bar';
+                barDiv.innerHTML = `
+                    <div class="chart-label">
+                        <span>${medal} Pie #${item.pie}</span>
+                        <span>${item.score} pts</span>
+                    </div>
+                    <div class="chart-bar-bg">
+                        <div class="chart-bar-fill pie-chart-bar-fill" style="width: ${maxScore > 0 ? (item.score / maxScore) * 100 : 0}%">
+                            ${item.score}
+                        </div>
+                    </div>
+                `;
+                chartDiv.appendChild(barDiv);
+            });
+        }
+
+        function updateEntryNumbers() {
+            populateChiliDropdown();
+            initializePieGrids();
+        }
+
+        // Initialize on load
+        loadData(); // Load from localStorage as backup
+        loadFromGoogleSheets(); // Load from Google Sheets
+        updateEntryNumbers();
+    </script>
+</body>
+</html>
